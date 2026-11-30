@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronUp, PhoneCall } from 'lucide-react';
+import { BLOG_ARTICLES } from '../data/blogData';
 import {
   BROCHURE_STATS,
   CORE_SERVICES,
@@ -9,6 +10,7 @@ import {
 } from '../data/siteData';
 import { AnimatedCounter } from './AnimatedCounter';
 import { ConditionMonitoringSection } from './ConditionMonitoringSection';
+import { FaqSection } from './FaqSection';
 import { HeroSection } from './HeroSection';
 import { ResilientImage } from './ResilientImage';
 import { ReasonIcon, ServiceIcon } from './ServiceIcon';
@@ -16,12 +18,14 @@ import { ReasonIcon, ServiceIcon } from './ServiceIcon';
 interface HomePageProps {
   onNavigateAbout: () => void;
   onNavigateServices: (serviceId?: string) => void;
+  onNavigateBlogs: (articleSlug?: string) => void;
   onNavigateContact: (prefillService?: string) => void;
 }
 
 export function HomePage({
   onNavigateAbout,
   onNavigateServices,
+  onNavigateBlogs,
   onNavigateContact,
 }: HomePageProps) {
   const [expandedServiceId, setExpandedServiceId] = useState<string | null>(null);
@@ -409,7 +413,90 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 7. Final CTA Section */}
+      {/* 7. Latest Technical Insights & Condition Monitoring Blogs */}
+      <section className="bg-[#F4F6F9] py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45 }}
+              className="max-w-2xl"
+            >
+              <p className="text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#071D36]/65 mb-3">
+                Technical Resources
+              </p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.08] text-[#071D36]">
+                RELIABILITY <span className="text-[#D4960B]">INSIGHTS &amp; BLOGS.</span>
+              </h2>
+              <p className="mt-4 text-base text-slate-600 leading-relaxed">
+                Engineering guides on FFT vibration analysis, precision laser shaft alignment,
+                on-site fan balancing, oil diagnostics, and infrared thermography.
+              </p>
+            </motion.div>
+
+            <button
+              type="button"
+              onClick={() => onNavigateBlogs()}
+              className="inline-flex items-center gap-2 text-sm font-display font-bold uppercase tracking-wider text-[#071D36] hover:text-[#D4960B] transition-colors self-start lg:self-end cursor-pointer whitespace-nowrap"
+            >
+              <span>View All 6 Technical Articles</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+            {BLOG_ARTICLES.slice(0, 3).map((article, idx) => (
+              <motion.article
+                key={article.slug}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="group bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col hover:border-[#071D36]/35 hover:shadow-lg hover:shadow-slate-900/5 transition-all duration-200"
+              >
+                <button
+                  type="button"
+                  onClick={() => onNavigateBlogs(article.slug)}
+                  className="text-left flex-1 flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B51B]"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#071D36]">
+                    <ResilientImage
+                      src={article.image}
+                      alt={article.imageAlt}
+                      fallbackTitle={article.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
+                    />
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col">
+                    <div className="text-xs text-slate-500 mb-2.5">
+                      <span className="font-semibold text-[#D4960B]">{article.category}</span>
+                      <span className="mx-1.5" aria-hidden="true">·</span>
+                      <span>{article.readTime}</span>
+                    </div>
+                    <h3 className="font-display font-bold text-lg sm:text-xl text-[#071D36] group-hover:text-[#0C2A4D] leading-snug mb-3">
+                      {article.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                      {article.excerpt}
+                    </p>
+                    <span className="mt-auto pt-4 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#071D36] group-hover:text-[#D4960B] transition-colors">
+                      <span>Read Technical Guide</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                  </div>
+                </button>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Frequently Asked Questions (Matches FAQPage JSON-LD Schema) */}
+      <FaqSection onAskExpert={() => onNavigateContact()} />
+
+      {/* 9. Final CTA Section */}
       <section className="relative bg-[#071D36] text-white py-20 lg:py-24 overflow-hidden border-t border-white/10">
         <div className="absolute inset-0 bg-engineering-grid opacity-50 pointer-events-none" aria-hidden="true" />
         <div className="absolute top-0 right-0 w-56 h-2.5 tm-diagonal-accent" aria-hidden="true" />

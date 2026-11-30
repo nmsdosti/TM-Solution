@@ -1,4 +1,4 @@
-export type PageRoute = 'home' | 'about' | 'services' | 'contact';
+export type PageRoute = 'home' | 'about' | 'services' | 'blogs' | 'contact';
 
 export interface ServiceItem {
   id: string;

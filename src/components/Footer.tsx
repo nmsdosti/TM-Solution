@@ -60,6 +60,8 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
                   { key: 'about', label: 'About Us' },
                   { key: 'services', label: 'Services' },
                   { key: 'industries', label: 'Industries' },
+                  { key: 'blogs', label: 'Blogs & Guides' },
+                  { key: 'faq', label: 'FAQ' },
                   { key: 'contact', label: 'Contact' },
                 ] as { key: NavKey; label: string }[]
               ).map((item) => (

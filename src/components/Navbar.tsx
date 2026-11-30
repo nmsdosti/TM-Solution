@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { CONTACT_INFO, PageRoute } from '../data/siteData';
 
-export type NavKey = PageRoute | 'industries';
+export type NavKey = PageRoute | 'industries' | 'faq';
 
 interface NavbarProps {
   activeNav: NavKey;
@@ -15,6 +15,7 @@ const NAV_ITEMS: { key: NavKey; label: string }[] = [
   { key: 'about', label: 'About Us' },
   { key: 'services', label: 'Services' },
   { key: 'industries', label: 'Industries' },
+  { key: 'blogs', label: 'Blogs' },
   { key: 'contact', label: 'Contact' },
 ];
 
@@ -61,10 +62,10 @@ export function Navbar({ activeNav, onNavigate }: NavbarProps) {
           />
         </button>
 
-        {/* Zone 2: 5 concise single-line text navigation links */}
+        {/* Zone 2: Concise single-line text navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.key;
