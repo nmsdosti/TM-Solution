@@ -2,12 +2,16 @@ import { useEffect } from 'react';
 
 interface SeoConfig {
   title: string;
+  ogTitle?: string;
   description: string;
+  ogDescription?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
   jsonLd?: Record<string, unknown> | null;
 }
+
+const PRODUCTION_SITE_URL = 'https://tmsolution.in';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -31,7 +35,9 @@ function upsertCanonical(href: string) {
 
 export function useSeo({
   title,
+  ogTitle,
   description,
+  ogDescription,
   canonicalPath,
   ogType = 'website',
   ogImage,
@@ -40,26 +46,45 @@ export function useSeo({
   useEffect(() => {
     document.title = title;
 
-    const origin = window.location.origin;
-    const resolvedUrl = canonicalPath
-      ? `${origin}${canonicalPath}`
-      : `${origin}${window.location.pathname}${window.location.search}`;
+    const currentOrigin =
+      window.location.hostname === 'tmsolution.in' ||
+      window.location.hostname === 'www.tmsolution.in'
+        ? PRODUCTION_SITE_URL
+        : window.location.origin;
+
+    const resolvedPath = canonicalPath ?? window.location.pathname;
+    const resolvedUrl = `${currentOrigin}${resolvedPath}`;
     const resolvedImage = ogImage
       ? ogImage.startsWith('http')
         ? ogImage
-        : `${origin}${ogImage}`
-      : `${origin}/src/assets/images/hero_industrial_motor_1795326766194.jpg`;
+        : `${currentOrigin}${ogImage}`
+      : `${currentOrigin}/og.jpg`;
+
+    const socialTitle = ogTitle || title;
+    const socialDescription = ogDescription || description;
 
     upsertCanonical(resolvedUrl);
     upsertMeta('name', 'description', description);
     upsertMeta('property', 'og:type', ogType);
-    upsertMeta('property', 'og:title', title);
-    upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:title', socialTitle);
+    upsertMeta('property', 'og:description', socialDescription);
     upsertMeta('property', 'og:url', resolvedUrl);
     upsertMeta('property', 'og:image', resolvedImage);
-    upsertMeta('name', 'twitter:title', title);
-    upsertMeta('name', 'twitter:description', description);
+    upsertMeta('property', 'og:image:secure_url', resolvedImage);
+    upsertMeta('name', 'twitter:title', socialTitle);
+    upsertMeta('name', 'twitter:description', socialDescription);
     upsertMeta('name', 'twitter:image', resolvedImage);
+
+    // Optional Google Search Console & Bing Webmaster HTML tag tokens via Vite env
+    const googleToken = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION as string | undefined;
+    if (googleToken && googleToken.trim()) {
+      upsertMeta('name', 'google-site-verification', googleToken.trim());
+    }
+
+    const bingToken = import.meta.env.VITE_BING_SITE_VERIFICATION as string | undefined;
+    if (bingToken && bingToken.trim()) {
+      upsertMeta('name', 'msvalidate.01', bingToken.trim());
+    }
 
     // Inject or clean up dynamic route-specific JSON-LD script
     const scriptId = 'tm-dynamic-jsonld';
@@ -75,5 +100,5 @@ export function useSeo({
     } else if (existing) {
       existing.remove();
     }
-  }, [title, description, canonicalPath, ogType, ogImage, jsonLd]);
+  }, [title, ogTitle, description, ogDescription, canonicalPath, ogType, ogImage, jsonLd]);
 }

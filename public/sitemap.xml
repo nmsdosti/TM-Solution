@@ -2,56 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tmsolution.in/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tmsolution.in/?page=services</loc>
+    <loc>https://tmsolution.in/about</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tmsolution.in/services</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tmsolution.in/?page=blogs</loc>
+    <loc>https://tmsolution.in/blogs</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tmsolution.in/?page=about</loc>
+    <loc>https://tmsolution.in/contact</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tmsolution.in/?page=contact</loc>
+    <loc>https://tmsolution.in/blogs/fft-vibration-analysis-guide</loc>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tmsolution.in/?page=blogs&amp;article=fft-vibration-analysis-guide</loc>
+    <loc>https://tmsolution.in/blogs/laser-shaft-alignment-soft-foot-thermal-growth</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tmsolution.in/?page=blogs&amp;article=laser-shaft-alignment-soft-foot-thermal-growth</loc>
+    <loc>https://tmsolution.in/blogs/on-site-dynamic-balancing-industrial-fans</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tmsolution.in/?page=blogs&amp;article=on-site-dynamic-balancing-industrial-fans</loc>
+    <loc>https://tmsolution.in/blogs/industrial-oil-analysis-wear-metals-viscosity</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tmsolution.in/?page=blogs&amp;article=industrial-oil-analysis-wear-metals-viscosity</loc>
+    <loc>https://tmsolution.in/blogs/infrared-thermography-electrical-switchgear</loc>
+    <lastmod>2026-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tmsolution.in/?page=blogs&amp;article=infrared-thermography-electrical-switchgear</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tmsolution.in/?page=blogs&amp;article=root-cause-vibration-troubleshooting-pumps-gearboxes</loc>
+    <loc>https://tmsolution.in/blogs/root-cause-vibration-troubleshooting-pumps-gearboxes</loc>
+    <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

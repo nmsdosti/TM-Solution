@@ -12,7 +12,22 @@ import { ServicesPage } from './components/ServicesPage';
 import { useSeo } from './hooks/useSeo';
 
 function parseRouteFromUrl(): { page: PageRoute; articleSlug: string | null } {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
   const params = new URLSearchParams(window.location.search);
+
+  // Support clean SEO paths (/about, /services, /blogs, /blogs/:slug, /contact)
+  if (pathname === '/about') return { page: 'about', articleSlug: null };
+  if (pathname === '/services') return { page: 'services', articleSlug: null };
+  if (pathname === '/contact') return { page: 'contact', articleSlug: null };
+  if (pathname === '/blogs') {
+    return { page: 'blogs', articleSlug: params.get('article') };
+  }
+  if (pathname.startsWith('/blogs/')) {
+    const slug = pathname.slice('/blogs/'.length);
+    return { page: 'blogs', articleSlug: slug || null };
+  }
+
+  // Backward-compatible query parameter routing (/?page=blogs&article=...)
   const rawPage = params.get('page');
   const article = params.get('article');
   const validPages: PageRoute[] = ['home', 'about', 'services', 'blogs', 'contact'];
@@ -27,19 +42,15 @@ function parseRouteFromUrl(): { page: PageRoute; articleSlug: string | null } {
 }
 
 function syncBrowserUrl(page: PageRoute, articleSlug?: string | null) {
-  const url = new URL(window.location.href);
-  if (page === 'home') {
-    url.searchParams.delete('page');
-    url.searchParams.delete('article');
-  } else {
-    url.searchParams.set('page', page);
-    if (page === 'blogs' && articleSlug) {
-      url.searchParams.set('article', articleSlug);
-    } else {
-      url.searchParams.delete('article');
-    }
+  let nextPath = '/';
+  if (page === 'about') nextPath = '/about';
+  else if (page === 'services') nextPath = '/services';
+  else if (page === 'contact') nextPath = '/contact';
+  else if (page === 'blogs') {
+    nextPath = articleSlug ? `/blogs/${articleSlug}` : '/blogs';
   }
-  window.history.pushState({ page, articleSlug: articleSlug || null }, '', url.toString());
+
+  window.history.pushState({ page, articleSlug: articleSlug || null }, '', nextPath);
 }
 
 export default function App() {
@@ -78,10 +89,21 @@ export default function App() {
 
   const seoPayload = useMemo(() => {
     if (activeArticle) {
+      const shortOgTitle =
+        activeArticle.title.length > 56
+          ? `${activeArticle.category} Guide | TM Industrial Solution`
+          : activeArticle.title;
+      const shortOgDescription =
+        activeArticle.excerpt.length > 98
+          ? `${activeArticle.excerpt.slice(0, 95).trimEnd()}...`
+          : activeArticle.excerpt;
+
       return {
         title: activeArticle.seoTitle,
+        ogTitle: shortOgTitle,
         description: activeArticle.metaDescription,
-        canonicalPath: `/?page=blogs&article=${activeArticle.slug}`,
+        ogDescription: shortOgDescription,
+        canonicalPath: `/blogs/${activeArticle.slug}`,
         ogType: 'article' as const,
         ogImage: activeArticle.image,
         jsonLd: {
@@ -107,7 +129,7 @@ export default function App() {
               },
               mainEntityOfPage: {
                 '@type': 'WebPage',
-                '@id': `${CONTACT_INFO.websiteHref}/?page=blogs&article=${activeArticle.slug}`,
+                '@id': `${CONTACT_INFO.websiteHref}/blogs/${activeArticle.slug}`,
               },
             },
             {
@@ -123,7 +145,7 @@ export default function App() {
                   '@type': 'ListItem',
                   position: 2,
                   name: 'Blogs & Insights',
-                  item: `${CONTACT_INFO.websiteHref}/?page=blogs`,
+                  item: `${CONTACT_INFO.websiteHref}/blogs`,
                 },
                 {
                   '@type': 'ListItem',
@@ -140,36 +162,48 @@ export default function App() {
     switch (page) {
       case 'about':
         return {
-          title: 'About TM Industrial Solution – Reliability Experts India',
+          title: 'About Us | TM Industrial Solution',
+          ogTitle: 'About Us | TM Industrial Solution',
           description:
             'Learn about TM Industrial Solution: our mission, vision, and four-stage reliability engineering approach serving industrial facilities across India.',
-          canonicalPath: '/?page=about',
+          ogDescription:
+            'Industrial condition monitoring and reliability engineering serving plants across India.',
+          canonicalPath: '/about',
           ogType: 'website' as const,
+          ogImage: '/og.jpg',
           jsonLd: null,
         };
       case 'services':
         return {
-          title: 'Vibration Analysis, Alignment & Balancing Services India',
+          title: 'Condition Monitoring Services | TM Industrial Solution',
+          ogTitle: 'Condition Monitoring Services | TM Industrial Solution',
           description:
             'Explore all six condition monitoring services: FFT vibration analysis, laser shaft alignment, oil analysis, fan balancing, thermography & troubleshooting.',
-          canonicalPath: '/?page=services',
+          ogDescription:
+            'Vibration analysis, laser alignment, oil analysis, fan balancing, thermography & RCFA.',
+          canonicalPath: '/services',
           ogType: 'website' as const,
+          ogImage: '/og.jpg',
           jsonLd: null,
         };
       case 'blogs':
         return {
-          title: 'Condition Monitoring Blogs & Guides | TM Industrial Solution',
+          title: 'Condition Monitoring Blogs | TM Industrial Solution',
+          ogTitle: 'Condition Monitoring Blogs | TM Industrial Solution',
           description:
             'Read expert industrial guides on FFT vibration analysis, laser shaft alignment, dynamic fan balancing, oil analysis, thermography & root cause troubleshooting.',
-          canonicalPath: '/?page=blogs',
+          ogDescription:
+            'Practical engineering guides on vibration analysis, alignment, balancing & oil testing.',
+          canonicalPath: '/blogs',
           ogType: 'website' as const,
+          ogImage: '/og.jpg',
           jsonLd: {
             '@context': 'https://schema.org',
             '@type': 'Blog',
             name: 'TM Industrial Solution Technical Insights',
             description:
               'Industrial condition monitoring, predictive maintenance, and reliability engineering articles.',
-            url: `${CONTACT_INFO.websiteHref}/?page=blogs`,
+            url: `${CONTACT_INFO.websiteHref}/blogs`,
             publisher: {
               '@type': 'Organization',
               name: CONTACT_INFO.companyName,
@@ -178,20 +212,28 @@ export default function App() {
         };
       case 'contact':
         return {
-          title: 'Contact TM Industrial Solution – Request Condition Audit',
+          title: 'Contact Us | TM Industrial Solution',
+          ogTitle: 'Contact Us | TM Industrial Solution',
           description:
             'Contact Rinkesh Patel at +91 9106616179 or services@tmsolution.in for vibration analysis, laser alignment, balancing, oil testing & thermography across India.',
-          canonicalPath: '/?page=contact',
+          ogDescription:
+            'Reach Rinkesh Patel (+91 9106616179) for plant condition monitoring audits in India.',
+          canonicalPath: '/contact',
           ogType: 'website' as const,
+          ogImage: '/og.jpg',
           jsonLd: null,
         };
       default:
         return {
-          title: 'TM Industrial Solution – Condition Monitoring Services India',
+          title: 'TM Industrial Solution | Condition Monitoring India',
+          ogTitle: 'TM Industrial Solution | Condition Monitoring India',
           description:
             'Prevent unplanned downtime with vibration analysis, laser shaft alignment, oil analysis, fan balancing & thermography across India. Book an audit today.',
+          ogDescription:
+            'Vibration analysis, laser alignment, oil testing, balancing & thermography across India.',
           canonicalPath: '/',
           ogType: 'website' as const,
+          ogImage: '/og.jpg',
           jsonLd: null,
         };
     }

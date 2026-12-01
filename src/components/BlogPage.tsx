@@ -63,7 +63,7 @@ export function BlogPage({
   }, [activeArticle]);
 
   const handleCopyLink = (slug: string) => {
-    const shareUrl = `${window.location.origin}/?page=blogs&article=${slug}`;
+    const shareUrl = `${window.location.origin}/blogs/${slug}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareUrl).catch(() => {});
     }

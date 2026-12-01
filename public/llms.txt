@@ -1,0 +1,37 @@
+# TM Industrial Solution
+
+> Industrial condition monitoring, predictive diagnostics, and reliability engineering services based in Surat, Gujarat, serving manufacturing and process plants across India.
+
+## Core Pages
+
+- [Home](https://tmsolution.in/): Overview of condition monitoring services, interactive diagnostic preview, industries served, and FAQs.
+- [About Us](https://tmsolution.in/about): Company overview, mission, vision, and four-stage machine reliability methodology (Monitor, Analyze, Optimize, Together).
+- [Services](https://tmsolution.in/services): Technical scope, applications, and benefits across all six core condition monitoring disciplines.
+- [Blogs & Technical Guides](https://tmsolution.in/blogs): Engineering articles on vibration analysis, laser shaft alignment, fan balancing, oil diagnostics, thermography, and troubleshooting.
+- [Contact](https://tmsolution.in/contact): Direct contact details for Rinkesh Patel, service enquiry form, WhatsApp link, and Google Maps location.
+
+## Core Services
+
+- [01. Vibration Analysis](https://tmsolution.in/services#vibration-analysis): FFT spectrum analysis, time waveform evaluation, trend tracking, and ISO 20816 machine condition assessment.
+- [02. Laser Shaft Alignment](https://tmsolution.in/services#laser-shaft-alignment): Soft foot correction, thermal growth compensation, horizontal and vertical laser alignment, and Live Move.
+- [03. Oil Analysis](https://tmsolution.in/services#oil-analysis): Lubricant contamination screening, elemental wear metals profiling, and kinematic viscosity monitoring.
+- [04. Fan & Blower Balancing](https://tmsolution.in/services#fan-blower-balancing): On-site single-plane and dual-plane dynamic balancing for industrial ID/FD fans and blowers.
+- [05. Thermography](https://tmsolution.in/services#thermography): Non-contact infrared thermal inspection for electrical switchgear hotspots and mechanical equipment.
+- [06. Troubleshooting](https://tmsolution.in/services#troubleshooting): Root cause vibration investigation, phase testing, resonance bump testing, and corrective engineering guidance.
+
+## Technical Guides
+
+- [FFT Vibration Analysis Guide](https://tmsolution.in/blogs/fft-vibration-analysis-guide): Detecting rotor unbalance, shaft misalignment, looseness, and bearing wear via FFT spectra and waveforms.
+- [Laser Shaft Alignment Best Practices](https://tmsolution.in/blogs/laser-shaft-alignment-soft-foot-thermal-growth): Eliminating soft foot and thermal growth alignment errors on coupled rotating machinery.
+- [On-Site Dynamic Balancing for Industrial Fans](https://tmsolution.in/blogs/on-site-dynamic-balancing-industrial-fans): Reducing 1X rotor vibration on ID/FD blowers in place without dismantling.
+- [Industrial Oil Analysis Explained](https://tmsolution.in/blogs/industrial-oil-analysis-wear-metals-viscosity): Reading particle contamination, wear metals, and viscosity trends in gearboxes and hydraulics.
+- [Infrared Thermography for HT/LT Switchgear](https://tmsolution.in/blogs/infrared-thermography-electrical-switchgear): Preventing electrical hotspots, busbar faults, and mechanical friction failures under live load.
+- [Root Cause Vibration Troubleshooting](https://tmsolution.in/blogs/root-cause-vibration-troubleshooting-pumps-gearboxes): Resolving chronic bad-actor pumps, fans, and gearboxes through phase analysis and RCFA.
+
+## Contact
+
+- Contact Person: Rinkesh Patel
+- Phone: +91 9106616179
+- Email: services@tmsolution.in
+- Website: https://tmsolution.in/
+- Location: Surat, Gujarat, India (https://maps.app.goo.gl/BRP7ow1BRbouxfSN9)
